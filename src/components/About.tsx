@@ -12,7 +12,7 @@ export default function About() {
       ([entry]) => {
         setIsInView(entry.isIntersecting);
       },
-      { rootMargin: "0px 0px -15% 0px", threshold: 0.1 }
+      { rootMargin: "0px 0px -15% 0px", threshold: 0.1 },
     );
 
     if (sectionRef.current) {
@@ -23,13 +23,18 @@ export default function About() {
   }, []);
 
   return (
-    <section ref={sectionRef} id="about" className="py-20 px-6 bg-[#0B132B]/50 border-t border-white/5">
+    <section
+      ref={sectionRef}
+      id="about"
+      className="py-20 px-6 bg-[#0B132B]/50 border-t border-white/5"
+    >
       <div className="max-w-6xl mx-auto space-y-12">
-        
         {/* Header Section */}
         <div className="space-y-2">
-          <p className="font-mono text-sm text-[#39FF88] uppercase tracking-wider">// BIOGRAPHY</p>
-          
+          <p className="font-mono text-sm text-[#39FF88] uppercase tracking-wider">
+            {"// BIOGRAPHY"}
+          </p>
+
           <h2 className="relative inline-block font-[family-name:var(--font-playfair)] text-3xl sm:text-4xl font-bold text-white pb-2">
             About Me
             <span
@@ -42,15 +47,20 @@ export default function About() {
 
         {/* Grid Highlight Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          
           {/* Card 1: Education */}
           <div className="p-6 rounded-2xl bg-[#1C2541] border border-white/5 hover:border-[#39FF88]/30 active:scale-[0.98] transition-all duration-150 space-y-4">
             <div className="w-12 h-12 rounded-xl bg-[#39FF88]/10 text-[#39FF88] flex items-center justify-center">
               <GraduationCap className="w-6 h-6" />
             </div>
-            <h3 className="font-mono text-lg font-bold text-white">Education</h3>
+            <h3 className="font-mono text-lg font-bold text-white">
+              Education
+            </h3>
             <p className="font-sans text-sm text-[#94A3B8] leading-relaxed">
-              Informatics Student at <span className="text-white font-medium">Universitas Nahdlatul Ulama Al Ghazali (UNUGHA)</span>. Focus on software architecture & modern web technologies.
+              Currently pursuing a Bachelor&apos;s degree in Informatics at{" "}
+              <span className="text-white font-medium">
+                Universitas Nahdlatul Ulama Al Ghazali (UNUGHA) Cilacap
+              </span>
+              , with an interest in developing practical software applications.
             </p>
           </div>
 
@@ -59,9 +69,13 @@ export default function About() {
             <div className="w-12 h-12 rounded-xl bg-[#39FF88]/10 text-[#39FF88] flex items-center justify-center">
               <Code2 className="w-6 h-6" />
             </div>
-            <h3 className="font-mono text-lg font-bold text-white">Specialization</h3>
+            <h3 className="font-mono text-lg font-bold text-white">
+              Specialization
+            </h3>
             <p className="font-sans text-sm text-[#94A3B8] leading-relaxed">
-              Full-Stack Web Development, Mobile Applications, Desktop Systems, UI/UX Design, and IoT & Embedded Systems Integration. Dedicated to continuously learning best practices to build clean, well-structured, and scalable applications.
+              Interested in software development, with a current focus on Web
+              Application Development. Also have experience exploring mobile,
+              desktop, and IoT projects through academic and independent work.
             </p>
           </div>
 
@@ -72,11 +86,12 @@ export default function About() {
             </div>
             <h3 className="font-mono text-lg font-bold text-white">Approach</h3>
             <p className="font-sans text-sm text-[#94A3B8] leading-relaxed">
-              Striving to write maintainable code, apply clean architecture principles, and deliver smooth user experiences across frontend and backend systems.            </p>
+              I value readable, maintainable code and practical solutions. I aim
+              to keep learning through building projects, solving problems, and
+              collaborating with others.{" "}
+            </p>
           </div>
-
         </div>
-
       </div>
     </section>
   );

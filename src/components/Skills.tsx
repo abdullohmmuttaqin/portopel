@@ -1,40 +1,54 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { Code2, Layout, Database, Wrench, Palette } from "lucide-react";
+import { Code2, Layout, Database, Wrench } from "lucide-react";
 
 const skillCategories = [
   {
     title: "Programming Languages",
     icon: Code2,
-    skills: ["HTML/CSS","JavaScript", "TypeScript", "PHP", "Java", "SQL"],
+    skills: ["JavaScript", "TypeScript", "PHP", "Java"],
   },
   {
-    title: "Frameworks & Libraries",
+    title: "Web & Mobile Development",
     icon: Layout,
-    skills: ["Next.js", "React.js", "React Native", "Expo", "Bootstrap", "Tailwind CSS"],
-  },
-  {
-    title: "Databases & Architecture",
-    icon: Database,
-    skills: ["MySQL", "SQLite", "REST API", "Database Schema Design", "Clean Architecture"],
-  },
-  {
-    title: "Design & Visual Computing",
-    icon: Palette,
     skills: [
-      "Figma",
-      "CorelDRAW",
-      "Canva",
-      "UI/UX Wireframing",
-      "Prototyping",
-      "Computer Graphics Fundamentals",
+      "HTML",
+      "CSS",
+      "Next.js",
+      "React.js",
+      "Tailwind CSS",
+      "React Native",
+      "Expo",
     ],
   },
   {
-    title: "Tools & Environment",
+    title: "Database & Backend Services",
+    icon: Database,
+    skills: [
+      "Node.js",
+      "Express.js",
+      "REST API",
+      "MongoDB",
+      "Mongoose",
+      "SQLite",
+      "SQL",
+      "Supabase",
+    ],
+  },
+  {
+    title: "Development Tools & Design",
     icon: Wrench,
-    skills: ["Git & GitHub", "VS Code", "Vercel", "Postman", "npm/pnpm"],
+    skills: [
+      "Git & GitHub",
+      "VS Code",
+      "npm",
+      "Vercel",
+      "Maven",
+      "Figma",
+      "CorelDRAW",
+      "Canva",
+    ],
   },
 ];
 
@@ -47,7 +61,7 @@ export default function Skills() {
       ([entry]) => {
         setIsInView(entry.isIntersecting);
       },
-      { rootMargin: "-20% 0px -35% 0px", threshold: 0.1 }
+      { rootMargin: "-20% 0px -35% 0px", threshold: 0.1 },
     );
 
     if (sectionRef.current) {
@@ -58,18 +72,21 @@ export default function Skills() {
   }, []);
 
   return (
-    <section ref={sectionRef} id="skills" className="py-20 px-6 bg-[#0B132B] border-t border-white/5">
+    <section
+      ref={sectionRef}
+      id="skills"
+      className="py-20 px-6 bg-[#0B132B] border-t border-white/5"
+    >
       <div className="max-w-6xl mx-auto space-y-10">
-        
         {/* Header Section */}
         <div className="space-y-2">
           <p className="font-mono text-sm text-[#39FF88] uppercase tracking-wider">
-            {"// SKILLS & TECHNOLOGIES"}
+            {"// WHAT I WORK WITH"}
           </p>
 
           {/* Judul H2 dengan Garis Bawah Aktif Otomatis */}
           <h2 className="relative inline-block font-[family-name:var(--font-playfair)] text-3xl sm:text-4xl font-bold text-white pb-2">
-            Technical Expertise
+            Skills & Technologies
             <span
               className={`absolute bottom-0 left-0 h-[3px] bg-[#39FF88] transition-all duration-500 ease-out shadow-[0_0_12px_#39FF88] ${
                 isInView ? "w-full opacity-100" : "w-0 opacity-0"
@@ -79,7 +96,7 @@ export default function Skills() {
         </div>
 
         {/* Skills Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {skillCategories.map((cat, idx) => {
             const IconComp = cat.icon;
             return (
@@ -112,7 +129,6 @@ export default function Skills() {
             );
           })}
         </div>
-
       </div>
     </section>
   );
