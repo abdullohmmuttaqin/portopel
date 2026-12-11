@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { ExternalLink, Smartphone, Globe, Monitor, PenTool, Cpu } from "lucide-react";
+import { ExternalLink, Smartphone, Globe, Server } from "lucide-react";
 
 function GithubIcon(props: React.SVGProps<SVGSVGElement>) {
   return (
@@ -44,7 +44,6 @@ function FigmaIcon(props: React.SVGProps<SVGSVGElement>) {
 interface ProjectItem {
   id: string;
   title: string;
-  category: string;
   categoryBadge: string;
   icon: React.ElementType;
   description: string;
@@ -61,194 +60,107 @@ const projectsData: ProjectItem[] = [
   {
     id: "artomoro-craft",
     title: "Artomoro Craft - Bouquet Catalog & Ordering Platform",
-    category: "Web",
     categoryBadge: "Web Application",
     icon: Globe,
     description:
-      "A modern web application fully refactored using Next.js 16, React 19, and Supabase for real-time database management and custom bouquet ordering.",
+      "A bouquet catalog and ordering web application featuring product discovery, custom orders via WhatsApp, and an admin dashboard for managing products and categories.",
     keyFeatures: [
-      "Custom bouquet catalog",
-      "Real-time order management",
-      "Supabase DB & Authentication",
-      "Responsive Tailwind v4 UI",
+      "Product catalog with search and price/category filters",
+      "Product details with quantity and price calculation",
+      "Custom bouquet orders via WhatsApp",
+      "Admin product and category management",
+      "Admin authentication and session management",
     ],
-    techStack: ["Next.js 16", "React 19", "Supabase", "Tailwind CSS", "TypeScript"],
-    githubUrl: "https://github.com/abdullohmmuttaqin/artomoro-craft",
-    demoUrl: "#",
+    techStack: [
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Supabase",
+      "Tailwind CSS v4",
+    ],
+    githubUrl: "https://github.com/abdullohmmuttaqin/artomorocraft",
     image: "/projects/artomorocraft.png",
   },
   {
     id: "showroom-app",
     title: "ShowroomApp2 - Mobile Accounting System",
-    category: "Mobile",
-    categoryBadge: "Mobile App",
+    categoryBadge: "Mobile Application",
     icon: Smartphone,
+
     description:
-      "Mobile-based vehicle bookkeeping system designed for showroom inventory and real-time cash flow management.",
+      "A mobile showroom management application for handling vehicle inventory, sales transactions, customer receivables, and financial reporting, supported by role-based authentication.",
+
     keyFeatures: [
-      "Showroom inventory tracking",
-      "Real-time cash flow records",
-      "Vehicle bookkeeping system",
-      "Offline-first mobile data sync",
+      "Vehicle inventory management with search and photo uploads",
+      "Sales transactions with down payment and settlement tracking",
+      "Customer receivables and payment history",
+      "Monthly financial reports and PDF receipt generation",
+      "Multi-role authentication and operational dashboard",
     ],
-    techStack: ["React Native", "Expo", "JavaScript", "AsyncStorage"],
+
+    techStack: ["React Native", "Expo", "JavaScript", "Supabase"],
+
     githubUrl: "https://github.com/abdullohmmuttaqin/ShowroomApp2",
-    demoUrl: "#",
     image: "/projects/showroomapp.png",
   },
+
   {
-    id: "toko-sarung",
-    title: "Toko Sarung Inventory & Sales Manager",
-    category: "Desktop",
-    categoryBadge: "Desktop App",
-    icon: Monitor,
+    id: "api-anti-mangkrak",
+    title: "API Anti Mangkrak - Project Management API",
+    categoryBadge: "Backend Development",
+    icon: Server,
     description:
-      "Desktop bookkeeping and stock management application crafted specifically for retail stores and local inventory workflow.",
+      "A project management REST API built with MVC architecture, featuring project data management, search and filtering, status statistics, and JWT-based authentication.",
     keyFeatures: [
-      "Retail stock management",
-      "Sales transaction logging",
-      "Automated receipt generation",
-      "Local SQLite database storage",
+      "Project CRUD operations with input validation",
+      "Search, filtering, and pagination",
+      "Project status statistics using MongoDB aggregation",
+      "JWT-based admin authentication",
+      "Centralized error handling",
     ],
-    techStack: ["Java", "Java Swing", "SQLite"],
-    githubUrl: "https://github.com/abdullohmmuttaqin/toko-sarung-app",
-    demoUrl: "#",
-    image: "/projects/tokosarungapp.png",
-  },
-  {
-    id: "avanti-merch",
-    title: "Avanti Merch & Admin Sales Dashboard",
-    category: "Web",
-    categoryBadge: "Web Application",
-    icon: Globe,
-    description:
-      "Full-stack merchandise e-commerce platform integrated with an interactive admin analytics dashboard for inventory and sales.",
-    keyFeatures: [
-      "Interactive sales analytics",
-      "Merchandise inventory management",
-      "Integrated admin control panel",
-      "Customer checkout flow",
-    ],
-    techStack: ["PHP", "MySQL", "Bootstrap", "JavaScript"],
-    githubUrl: "https://github.com/abdullohmmuttaqin/Avanti-Merch",
-    demoUrl: "#",
-    image: "/projects/avantimerch.png",
-  },
-  {
-    id: "smartlib",
-    title: "SMARTLIB - Digital Library Management System",
-    category: "UI/UX Design",
-    categoryBadge: "UI/UX Design",
-    icon: PenTool,
-    description:
-      "Comprehensive UI/UX design for a digital library management system enabling administrators to oversee book collections, active members, and borrowing logs seamlessly.",
-    keyFeatures: [
-      "Admin dashboard analytics",
-      "Book inventory & catalog management",
-      "Member database tracking",
-      "Borrowing & receipt generation flow",
-    ],
-    techStack: ["Figma", "UI/UX", "Prototyping", "Design System"],
-    figmaUrl: "https://www.figma.com",
-    demoUrl: "#",
-    image: "/projects/smartlib.png",
-  },
-  {
-    id: "smart-parking-system",
-    title: "IoT-Based Smart Parking System",
-    category: "IoT & Embedded",
-    categoryBadge: "IoT & Embedded",
-    icon: Cpu,
-    description:
-      "Automated smart parking solution utilizing NodeMCU ESP8266, RFID RC522 authentication, Servo Motor barrier control, and real-time slot monitoring via LCD and Mobile/Web app.",
-    keyFeatures: [
-      "RFID RC522 card access & authentication",
-      "Automated Servo Motor barrier gate mechanism",
-      "Real-time parking slot detection & tracking",
-      "Multi-platform monitoring (LCD Display & App)",
-    ],
-    techStack: ["NodeMCU ESP8266", "RFID RC522", "Servo Motor", "C/C++", "LCD I2C", "Mobile/Web App"],
-    githubUrl: "https://github.com/abdullohmmuttaqin",
-    image: "/projects/smartparkingsystem.png",
-  },
-  {
-    id: "heart-rate-detector",
-    title: "App-Based Heart Rate Monitoring System",
-    category: "IoT & Embedded",
-    categoryBadge: "IoT & Embedded",
-    icon: Cpu,
-    description:
-      "IoT health monitoring system integrating NodeMCU, PPG & AD8232 ECG sensors, OLED display, and a custom mobile app for real-time BPM tracking and condition analysis.",
-    keyFeatures: [
-      "Real-time BPM sensor reading (ECG & PPG)",
-      "Wireless data transmission via NodeMCU",
-      "Dual visual output (OLED Screen & Mobile App)",
-      "Automated normal & abnormal BPM analysis",
-    ],
-    techStack: ["NodeMCU ESP8266", "C/C++", "AD8232 ECG Sensor", "PPG Sensor", "OLED Display", "Mobile App"],
-    githubUrl: "https://github.com/abdullohmmuttaqin",
-    image: "/projects/heartratedetector.png",
-  },
-  {
-    id: "merch-shop",
-    title: "Merch Shop - Band E-Commerce Design",
-    category: "UI/UX Design",
-    categoryBadge: "UI/UX Design",
-    icon: PenTool,
-    description:
-      "Interactive UI/UX design prototype for a music band merchandise storefront focusing on seamless user experience and modern design system.",
-    keyFeatures: [
-      "High-fidelity interactive prototype",
-      "Design system & component library",
-      "User flow & checkout journey",
-      "Mobile-responsive grid layouts",
-    ],
-    techStack: ["Figma", "UI/UX", "Prototyping", "Wireframing"],
-    figmaUrl: "https://www.figma.com",
-    demoUrl: "#",
-    image: "/projects/merchshop.png",
+    techStack: ["Node.js", "Express.js", "MongoDB", "Mongoose", "JWT", "Joi"],
+    githubUrl: "https://github.com/abdullohmmuttaqim/api-anti-mangkrak",
   },
 ];
 
-const categories = ["All", "Mobile", "Web", "Desktop", "UI/UX Design", "IoT & Embedded"];
-
 export default function ProjectGrid() {
-  const [activeCategory, setActiveCategory] = useState("All");
   const [isInView, setIsInView] = useState(false);
-  const sectionRef = useRef<HTMLElement>(null);
+  const headingRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
+    const heading = headingRef.current;
+
+    if (!heading) return;
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         setIsInView(entry.isIntersecting);
       },
-      { rootMargin: "0px 0px -15% 0px", threshold: 0.1 } // Batas atas 0px agar langsung aktif pas di-scroll ke section
+      { threshold: 0.5 },
     );
 
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
+    observer.observe(heading);
 
     return () => observer.disconnect();
   }, []);
 
-  const filteredProjects =
-    activeCategory === "All"
-      ? projectsData
-      : projectsData.filter((p) => p.category === activeCategory);
-
   return (
-    <section ref={sectionRef} id="projects" className="py-20 px-6 bg-[#0B132B]/80 border-t border-white/5">
+    <section
+      id="projects"
+      className="py-20 px-6 bg-[#0B132B]/80 border-t border-white/5"
+    >
       <div className="max-w-6xl mx-auto space-y-10">
-        
         {/* Header Section */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="space-y-2">
             <p className="font-mono text-sm text-[#39FF88] uppercase tracking-wider">
               {"// FEATURED WORK"}
             </p>
-            
-            <h2 className="relative inline-block font-[family-name:var(--font-playfair)] text-3xl sm:text-4xl font-bold text-white pb-2">
+
+            <h2
+              ref={headingRef}
+              className="relative inline-block font-[family-name:var(--font-playfair)] text-3xl sm:text-4xl font-bold text-white pb-2"
+            >
               Projects & Case Studies
               <span
                 className={`absolute bottom-0 left-0 h-[3px] bg-[#39FF88] transition-all duration-500 ease-out shadow-[0_0_12px_#39FF88] ${
@@ -257,28 +169,11 @@ export default function ProjectGrid() {
               />
             </h2>
           </div>
-
-          {/* Filter Tabs */}
-          <div className="flex flex-wrap items-center gap-2">
-            {categories.map((category) => (
-              <button
-                key={category}
-                onClick={() => setActiveCategory(category)}
-                className={`font-mono text-xs px-4 py-2 rounded-xl border transition-all duration-150 active:scale-90 ${
-                  activeCategory === category
-                    ? "bg-[#39FF88] text-[#0B132B] border-[#39FF88] font-bold shadow-[0_0_15px_rgba(57,255,136,0.3)]"
-                    : "bg-[#1C2541]/50 text-[#94A3B8] border-white/5 hover:border-[#39FF88]/40 hover:text-white"
-                }`}
-              >
-                {category}
-              </button>
-            ))}
-          </div>
         </div>
 
         {/* Project Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-2">
-          {filteredProjects.map((project) => {
+          {projectsData.map((project) => {
             const IconComponent = project.icon;
             return (
               <div
@@ -387,7 +282,17 @@ export default function ProjectGrid() {
             );
           })}
         </div>
-
+        <div className="flex justify-center pt-4">
+          <a
+            href="https://github.com/abdullohmmuttaqin"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-[#39FF88]/40 text-[#39FF88] font-mono text-sm hover:bg-[#39FF88] hover:text-[#0B132B] transition-all duration-200"
+          >
+            Explore More on GitHub
+            <ExternalLink className="w-4 h-4" />
+          </a>
+        </div>
       </div>
     </section>
   );
