@@ -47,7 +47,7 @@ export default function Contact() {
       ([entry]) => {
         setIsInView(entry.isIntersecting);
       },
-      { rootMargin: "-20% 0px -35% 0px", threshold: 0.1 }
+      { rootMargin: "-20% 0px -35% 0px", threshold: 0.1 },
     );
 
     if (sectionRef.current) {
@@ -58,9 +58,12 @@ export default function Contact() {
   }, []);
 
   return (
-    <section ref={sectionRef} id="contact" className="py-20 px-6 bg-[#0B132B]/80 border-t border-white/5">
+    <section
+      ref={sectionRef}
+      id="contact"
+      className="py-20 px-6 bg-[#0B132B]/80 border-t border-white/5"
+    >
       <div className="max-w-6xl mx-auto space-y-10">
-        
         {/* Header Section */}
         <div className="space-y-2">
           <p className="font-mono text-sm text-[#39FF88] uppercase tracking-wider">
@@ -78,7 +81,9 @@ export default function Contact() {
           </h2>
 
           <p className="text-sm text-[#94A3B8] max-w-xl font-sans">
-            I am open for full-stack, mobile, or desktop software development opportunities, freelance projects, and technical collaborations.
+            I am open to web application development opportunities, freelance
+            projects, and technical collaborations where I can contribute my
+            skills and continue growing as a software developer.
           </p>
         </div>
 
@@ -137,7 +142,9 @@ export default function Contact() {
               <LinkedinIcon className="w-6 h-6" />
             </div>
             <div className="space-y-1">
-              <p className="font-mono text-xs text-[#39FF88]">PROFESSIONAL NETWORK</p>
+              <p className="font-mono text-xs text-[#39FF88]">
+                PROFESSIONAL NETWORK
+              </p>
               <h3 className="font-mono text-sm font-bold text-white group-hover:text-[#39FF88] transition-colors">
                 LinkedIn Profile
               </h3>
@@ -157,7 +164,6 @@ export default function Contact() {
           </div>
           <span className="hidden sm:inline-block text-[#39FF88]">• GMT+7</span>
         </div>
-
       </div>
     </section>
   );
