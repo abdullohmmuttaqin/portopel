@@ -26,7 +26,8 @@ const jetbrains = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: "Abdullah Muhammad Muttaqim | Portfolio",
-  description: "Software Engineer & Full-Stack Developer Portfolio",
+  description:
+    "Aspiring Junior Software Developer focused on Web Application Development. Explore my projects, skills, and experience.",
 };
 
 export default function RootLayout({
