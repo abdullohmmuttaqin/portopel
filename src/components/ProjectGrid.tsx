@@ -119,7 +119,7 @@ const projectsData: ProjectItem[] = [
       "Centralized error handling",
     ],
     techStack: ["Node.js", "Express.js", "MongoDB", "Mongoose", "JWT", "Joi"],
-    githubUrl: "https://github.com/abdullohmmuttaqim/api-anti-mangkrak",
+    githubUrl: "https://github.com/abdullohmmuttaqin/api-anti-mangkrak",
   },
 ];
 
