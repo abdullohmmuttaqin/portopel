@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import { ExternalLink, Smartphone, Globe, Server } from "lucide-react";
+import Image from "next/image";
 
 function GithubIcon(props: React.SVGProps<SVGSVGElement>) {
   return (
@@ -183,10 +184,12 @@ export default function ProjectGrid() {
                 {/* Top Image Box */}
                 <div className="relative w-full h-56 bg-[#0B132B] overflow-hidden border-b border-white/5">
                   {project.image ? (
-                    <img
+                    <Image
                       src={project.image}
                       alt={project.title}
-                      className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500 opacity-85 group-hover:opacity-100"
+                      fill
+                      sizes="(max-width: 767px) calc(100vw - 3rem), (max-width: 1200px) 50vw, 560px"
+                      className="object-cover object-top group-hover:scale-105 transition-transform duration-500 opacity-85 group-hover:opacity-100"
                     />
                   ) : (
                     <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#1C2541] to-[#0B132B] text-[#94A3B8]">
